@@ -1,0 +1,27 @@
+[[items]]
+tag = "BUILD"
+color_var = "--c-build"
+name = "Leeward"
+detail = "open beta · 200+ users"
+href = "https://leewardapp.com"
+
+[[items]]
+tag = "INVST"
+color_var = "--c-invest"
+name = "AI-infra angel checks"
+detail = "11 positions, by intro"
+href = "/work/#investing"
+
+[[items]]
+tag = "THINK"
+color_var = "--c-think"
+name = "Where AI is headed"
+detail = "public notes, ongoing"
+href = "/essays/"
+
+[[items]]
+tag = "CODE"
+color_var = "--c-code"
+name = "usbwin · mkmsbr"
+detail = "Rust · last commit 3d"
+href = "https://github.com/jma24"

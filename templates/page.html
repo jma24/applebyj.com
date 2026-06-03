@@ -1,14 +1,44 @@
 {% extends "base.html" %}
 
 {% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
-{% block description %}{{ page.description | default(value=config.description) }}{% endblock %}
+{% block description %}{{ page.extra.dek | default(value=config.description) }}{% endblock %}
+
+{% block og %}
+<meta property="og:title" content="{{ page.title }}" />
+<meta property="og:description" content="{{ page.extra.dek | default(value=config.description) }}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="{{ page.permalink }}" />
+<meta property="article:published_time" content="{{ page.date }}" />
+{% endblock og %}
 
 {% block content %}
-<article>
-<h1>{{ page.title }}</h1>
-{% if page.date %}
-<p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time></p>
-{% endif %}
-{{ page.content | safe }}
+<article class="essay">
+  <a href="{{ get_url(path='/essays/') }}" class="essay__back">← All essays</a>
+
+  <div class="essay__kicker">Essay · {{ page.extra.read | default(value="—") }} read</div>
+  <h1 class="essay__title">{{ page.title }}</h1>
+  <div class="essay__date">{{ page.date | date(format="%B %-d, %Y") }}</div>
+
+  <div class="essay__body">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.earlier or page.later %}
+  <nav class="essay__nav" aria-label="Adjacent essays">
+    {% if page.later %}
+    <a href="{{ page.later.permalink }}" class="essay__nav-card">
+      <span class="essay__nav-label">← Previous</span>
+      <span class="essay__nav-title">{{ page.later.title }}</span>
+    </a>
+    {% else %}<span></span>{% endif %}
+
+    {% if page.earlier %}
+    <a href="{{ page.earlier.permalink }}" class="essay__nav-card essay__nav-card--right">
+      <span class="essay__nav-label">Next →</span>
+      <span class="essay__nav-title">{{ page.earlier.title }}</span>
+    </a>
+    {% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
 </article>
 {% endblock %}

@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__links">
+      {% for link in config.extra.links %}
+      <a href="{{ link.url }}">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+    <span class="site-footer__tagline">© {{ now() | date(format="%Y") }} John Appleby · {{ config.extra.footer_tagline }}</span>
+  </div>
+</footer>

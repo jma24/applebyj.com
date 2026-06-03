@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+{% set now_data = load_data(path="data/now.toml") %}
+{% set past_data = load_data(path="data/past.toml") %}
+{% set projects_data = load_data(path="data/projects.toml") %}
+
+<div class="container">
+  <header class="page-head">
+    <div class="page-head__kicker">{{ page.extra.header_kicker | default(value="Work") }}</div>
+    <h1 class="page-head__title">{{ page.extra.header_title | default(value=page.title) }}</h1>
+  </header>
+
+  <section class="work-section">
+    <h2 class="work-section__title">Currently</h2>
+    <p class="work-section__lede">Four parallel streams of work — building, investing, thinking, and shipping code.</p>
+    <div class="now-cards">
+      {% for item in now_data.items %}
+      <a href="{{ item.href }}" class="now-card">
+        <div class="now-card__head">
+          <span class="now-card__dot" style="background: var({{ item.color_var }});"></span>
+          <span class="now-card__tag">{{ item.tag }}</span>
+          <span class="now-card__status">{{ item.detail }}</span>
+        </div>
+        <div class="now-card__title">{{ item.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="work-section" id="code">
+    <h2 class="work-section__title">Code</h2>
+    <p class="work-section__lede">Public Rust tools that started as flight-delay projects.</p>
+    <ul class="project-list">
+      {% for p in projects_data.items %}
+      <li class="project-list__item">
+        <a href="{{ p.url }}" class="project-list__link" target="_blank" rel="noreferrer">
+          <span class="project-list__id">
+            <span class="project-list__name">{{ p.name }}</span>
+            <span class="project-list__meta">{{ p.lang }} · ★ {{ p.stars }}</span>
+          </span>
+          <span class="project-list__desc">{{ p.desc }}</span>
+          <span class="project-list__link-label">github ↗</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="work-section">
+    <h2 class="work-section__title">Previously</h2>
+    <p class="work-section__lede">The companies before the studio.</p>
+    <ul class="past-list">
+      {% for p in past_data.items %}
+      <li class="past-list__item">
+        <a href="{{ p.href }}" class="past-list__link">
+          <span class="past-list__id">
+            <span class="past-list__name">{{ p.name }}</span>
+            <span class="past-list__role">{{ p.role }}</span>
+          </span>
+          <span class="past-list__desc">{{ p.desc }}</span>
+          <span class="past-list__years">{{ p.years }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="work-section" id="investing">
+    <h2 class="work-section__title">Investing</h2>
+    <p class="work-section__lede">
+      Angel checks into early developer-tools and AI-infrastructure teams. Eleven positions to date.
+      I write small, get out of the way, and try to be useful when asked. Warm introductions only
+      — please ask a portfolio founder, or someone we both know.
+    </p>
+    <dl class="invest-grid">
+      <div><dt>focus</dt><dd>developer tools · AI infra</dd></div>
+      <div><dt>stage</dt><dd>pre-seed → series A</dd></div>
+      <div><dt>cheque</dt><dd>£25k – £100k typical</dd></div>
+    </dl>
+  </section>
+</div>
+{% endblock %}

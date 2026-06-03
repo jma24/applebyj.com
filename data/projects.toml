@@ -1,0 +1,13 @@
+[[items]]
+name = "usbwin"
+lang = "Rust"
+stars = 412
+desc = "Rust toolchain for writing bootable Windows install media to USB sticks from a Mac — including the hard cases like Windows XP."
+url = "https://github.com/jma24/usbwin"
+
+[[items]]
+name = "mkmsbr"
+lang = "Rust"
+stars = 87
+desc = "A small, dependency-free utility for crafting Master Boot Records by hand. Companion to usbwin."
+url = "https://github.com/jma24/mkmsbr"

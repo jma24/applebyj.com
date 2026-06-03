@@ -1,0 +1,23 @@
+{% set now_data = load_data(path="data/now.toml") %}
+<aside class="now-ledger" aria-label="Currently working on">
+  <div class="now-ledger__head">
+    <span>Currently</span>
+    <span class="now-ledger__date">{{ now() | date(format="%b %Y") }}</span>
+  </div>
+  <ul class="now-ledger__list">
+    {% for item in now_data.items %}
+    <li class="now-ledger__row">
+      <a href="{{ item.href }}" class="now-ledger__link">
+        <span class="now-ledger__tag-wrap">
+          <span class="now-ledger__dot" style="background: var({{ item.color_var }});"></span>
+          <span class="now-ledger__tag">{{ item.tag }}</span>
+        </span>
+        <span class="now-ledger__body">
+          <span class="now-ledger__name">{{ item.name }}</span>
+          <span class="now-ledger__detail">{{ item.detail }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</aside>

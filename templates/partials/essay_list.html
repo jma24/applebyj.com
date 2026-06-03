@@ -1,0 +1,18 @@
+{# Renders a list of essays. Pass `pages` (array of Zola page objects). #}
+<ol class="essay-list">
+  {% for page in pages %}
+  <li class="essay-list__item">
+    <a href="{{ page.permalink }}" class="essay-list__link">
+      <span class="essay-list__date">{{ page.date | date(format="%Y-%m") }}</span>
+      <span class="essay-list__body">
+        <h3 class="essay-list__title">{{ page.title }}</h3>
+        {% if page.extra.dek %}
+        <p class="essay-list__dek">{{ page.extra.dek }}</p>
+        {% endif %}
+        <span class="essay-list__meta-mobile">{{ page.date | date(format="%Y-%m-%d") }} · {{ page.extra.read | default(value="—") }}</span>
+      </span>
+      <span class="essay-list__read">{{ page.extra.read | default(value="—") }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
