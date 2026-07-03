@@ -1,23 +1,38 @@
 base_url = "https://applebyj.com"
 title = "John Appleby"
-description = "Notes on software, systems, and building companies."
+description = "Builder. Investor. Ex-CEO. Notes on software, AI, and twenty years of building companies — followed by one year of figuring out what's next."
 default_language = "en"
-compile_sass = true
+compile_sass = false
+build_search_index = false
 generate_feeds = true
 feed_filenames = ["atom.xml"]
-build_search_index = false
 
 taxonomies = []
 
 [markdown]
 smart_punctuation = true
-external_links_target_blank = false
-external_links_no_follow = false
-external_links_no_referrer = false
 
 [extra]
-author = "John Appleby"
-github = "https://github.com/jma24"
-twitter = "https://x.com/"
-linkedin = "https://www.linkedin.com/"
-email = "johnmichaelappleby@gmail.com"
+hero_html = """Builder. Twenty years of software companies — most recently <a href="/work/">Avantra</a>. AI brought me back to code. Now I'm building, backing, and writing in roughly equal measure."""
+
+footer_tagline = "Written from a terminal, somewhere in the EU."
+
+[[extra.links]]
+label = "GitHub"
+url = "https://github.com/jma24"
+
+[[extra.links]]
+label = "X"
+url = "https://x.com/jma24"
+
+[[extra.links]]
+label = "LinkedIn"
+url = "https://linkedin.com/in/john-appleby"
+
+[[extra.links]]
+label = "Email"
+url = "mailto:john@applebyj.com"
+
+[[extra.links]]
+label = "RSS"
+url = "/atom.xml"

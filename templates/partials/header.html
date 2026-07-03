@@ -1,0 +1,25 @@
+{% set current_path = current_path | default(value="/") %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ get_url(path='/') }}">
+      <span class="brand__mark">j</span>
+      <span class="brand__name">John Appleby</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="{{ get_url(path='/essays/') }}" class="{% if current_path is starting_with('/essays') %}is-active{% endif %}">Essays</a>
+      <a href="{{ get_url(path='/work/') }}" class="{% if current_path is starting_with('/work') %}is-active{% endif %}">Work</a>
+      <a href="{{ get_url(path='/about/') }}" class="{% if current_path is starting_with('/about') %}is-active{% endif %}">About</a>
+      <a href="https://github.com/jma24" class="site-nav__external">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <button class="site-header__toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" type="button">menu</button>
+  </div>
+
+  <div class="site-header__mobile" id="mobile-menu" data-mobile-menu>
+    <a href="{{ get_url(path='/essays/') }}">Essays</a>
+    <a href="{{ get_url(path='/work/') }}">Work</a>
+    <a href="{{ get_url(path='/about/') }}">About</a>
+    <a href="https://github.com/jma24">GitHub ↗</a>
+  </div>
+</header>

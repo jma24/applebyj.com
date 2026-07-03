@@ -1,30 +1,48 @@
 <!DOCTYPE html>
-<html lang="{{ config.default_language }}">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ config.title }}{% endblock %}</title>
-<meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
-<link rel="stylesheet" href="{{ get_url(path='main.css') | safe }}">
-<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') | safe }}">
-<link rel="canonical" href="{{ current_url | default(value=config.base_url) | safe }}">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}" />
+
+  {% block og %}
+  <meta property="og:title" content="{{ config.title }}" />
+  <meta property="og:description" content="{{ config.description }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}" />
+  {% endblock og %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}" />
+  {% if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path=config.feed_filenames[0]) | safe }}" />
+  {% endif %}
 </head>
 <body>
-<header>
-<a class="site-name" href="{{ config.base_url | safe }}">{{ config.extra.author }}</a>
-<nav>
-<a href="{{ get_url(path='@/posts/_index.md') | safe }}">Essays</a>
-<a href="{{ get_url(path='@/about.md') | safe }}">About</a>
-</nav>
-</header>
-<main>
-{% block content %}{% endblock %}
-</main>
-<footer>
-<a href="{{ config.extra.github | safe }}">GitHub</a> ·
-<a href="{{ config.extra.twitter | safe }}">X</a> ·
-<a href="{{ config.extra.linkedin | safe }}">LinkedIn</a> ·
-<a href="mailto:{{ config.extra.email }}">Email</a>
-</footer>
+  {% include "partials/header.html" %}
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.querySelector('[data-menu-toggle]');
+      const menu = document.querySelector('[data-mobile-menu]');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('is-open');
+        btn.textContent = open ? '×' : 'menu';
+        btn.setAttribute('aria-expanded', open);
+      });
+    });
+  </script>
 </body>
 </html>

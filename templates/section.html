@@ -1,18 +1,25 @@
 {% extends "base.html" %}
 
 {% block title %}{{ section.title }} — {{ config.title }}{% endblock %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock %}
 
 {% block content %}
-<article>
-<h1>{{ section.title }}</h1>
-{{ section.content | safe }}
-<ul class="post-list">
-{% for post in section.pages %}
-<li>
-<time datetime="{{ post.date }}">{{ post.date | date(format="%Y-%m-%d") }}</time>
-<a href="{{ post.permalink | safe }}">{{ post.title }}</a>
-</li>
-{% endfor %}
-</ul>
-</article>
+<div class="container">
+  <header class="page-head">
+    <div class="page-head__kicker">{{ section.extra.header_kicker | default(value=section.title) }}</div>
+    <h1 class="page-head__title">{{ section.extra.header_title | default(value=section.title) }}</h1>
+    {% if section.extra.header_dek %}
+    <p class="page-head__dek">{{ section.extra.header_dek }}</p>
+    {% endif %}
+  </header>
+
+  <section class="essays-index">
+    <header class="section-head">
+      <h2 class="section-head__title">All essays</h2>
+      <span class="section-head__meta">{{ section.pages | length }} pieces · sorted newest</span>
+    </header>
+    {% set pages = section.pages %}
+    {% include "partials/essay_list.html" %}
+  </section>
+</div>
 {% endblock %}

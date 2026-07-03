@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <header class="page-head">
+    <div class="page-head__kicker">{{ page.extra.header_kicker | default(value="About") }}</div>
+    <h1 class="page-head__title">{{ page.extra.header_title | default(value=page.title) }}</h1>
+  </header>
+
+  <div class="about">
+    <div class="about__body">
+      {{ page.content | safe }}
+    </div>
+
+    <aside class="about__aside">
+      <div class="about__portrait" aria-hidden="true">[ portrait ]</div>
+
+      <div class="about__block">
+        <div class="about__label">Contact</div>
+        <a href="mailto:{{ page.extra.contact_email }}" class="about__contact-primary">{{ page.extra.contact_email }}</a>
+        <div class="about__contact-list">
+          {% for link in config.extra.links %}{% if link.label != "Email" and link.label != "RSS" %}
+          <a href="{{ link.url }}">{{ link.url | trim_start_matches(pat="https://") | trim_start_matches(pat="mailto:") }}</a>
+          {% endif %}{% endfor %}
+        </div>
+      </div>
+
+      <div class="about__block about__block--bordered">
+        <div class="about__label">Based</div>
+        <div class="about__based">{{ page.extra.based }}</div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
